@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+  <h1><font size=100>QUIZ TIME</font></h1>
+</div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="activities.html">Activities</a>
+  <a href="gallery.html">QUIZ TIME</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+
+  <div class="quiz-box">
+    <h2>Screen Time Awareness Quiz</h2>
+
+    <form id="quizForm" >
+
+        <p>1. How many hours should teens limit recreational screen time daily?</p>
+        <input type="radio" name="q1" value="a"> 1-2 hours<br>
+        <input type="radio" name="q1" value="b"> 6-8 hours<br>
+        <input type="radio" name="q1" value="c"> 10+ hours<br>
+
+        <p>2. Too much screen time can affect:</p>
+        <input type="radio" name="q2" value="a"> Sleep<br>
+        <input type="radio" name="q2" value="b"> Eyes<br>
+        <input type="radio" name="q2" value="c"> Both A and B<br>
+
+        <p>3. Taking breaks every ___ minutes helps reduce eye strain.</p>
+        <input type="radio" name="q3" value="a"> 20<br>
+        <input type="radio" name="q3" value="b"> 120<br>
+        <input type="radio" name="q3" value="c"> 300<br>
+
+        <p>4. Which activity helps reduce screen dependency?</p>
+        <input type="radio" name="q4" value="a"> Outdoor games<br>
+        <input type="radio" name="q4" value="b"> Watching more videos<br>
+        <input type="radio" name="q4" value="c"> Scrolling social media<br>
+
+        <p>5. Blue light from screens mainly affects:</p>
+        <input type="radio" name="q5" value="a"> Sleep cycle<br>
+        <input type="radio" name="q5" value="b"> Hair growth<br>
+        <input type="radio" name="q5" value="c"> Shoe size<br><br>
+
+        <button type="button" onclick="checkAnswers()">Submit</button>
+
+    </form>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+
+    let answers = {
+        q1: "a",
+        q2: "c",
+        q3: "a",
+        q4: "a",
+        q5: "a"
+    };
+
+    let form = document.forms["quizForm"];
+
+    for (let q in answers) {
+        if (form[q].value === answers[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "You scored " + score + " out of 5!";
+}
+</script>
+
+
+<footer>© 2026 Disconnect</footer>
+
+</body>
+</html>
